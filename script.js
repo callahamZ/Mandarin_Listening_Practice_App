@@ -859,6 +859,20 @@ const nextBtn = document.getElementById('nextBtn');
 const voiceSelect = document.getElementById('voiceSelect');
 let voices = [];
 
+const streakDisplay = document.getElementById('streakDisplay'); // Add this
+let currentStreak = 0;
+
+const welcomeModal = document.getElementById('welcomeModal');
+const closeModalBtn = document.getElementById('closeModalBtn');
+
+welcomeModal.style.display = 'flex';
+
+// When they click the 'X', close the modal
+closeModalBtn.addEventListener('click', () => {
+    welcomeModal.style.display = 'none';
+    guessInput.focus(); // Instantly puts their cursor in the box so they can type
+});
+
 function shuffleDeck() {
     // 1. Fill the array with numbers [0, 1, 2, ..., N]
     for (let i = 0; i < vocabList.length; i++) {
@@ -920,12 +934,31 @@ function checkAnswer() {
     
     // Check if guess matches pinyin OR the Indonesian meaning
     if (userGuess === currentWord.pinyin.toLowerCase() || userGuess === currentWord.meaning.toLowerCase()) {
+        currentStreak++;
+        streakDisplay.textContent = `🔥 Streak: ${currentStreak}`;
+        streakDisplay.className = ''; 
+        
+        void streakDisplay.offsetWidth; 
+        
+        // Trigger the pop animation
+        streakDisplay.classList.add('pop-effect');
+        
+        // Apply milestone colors!
+        if (currentStreak >= 50) {
+            streakDisplay.classList.add('streak-epic');
+            streakDisplay.textContent = `⚡ Epic Streak: ${currentStreak}`;
+        } else if (currentStreak >= 10) {
+            streakDisplay.classList.add('streak-hot');
+        }
         // We use innerHTML here so we can inject the <br> and <span> tags
         feedback.innerHTML = `Benar!<br><span class="reveal-text">${currentWord.hanzi} (${currentWord.pinyinTones}) - ${currentWord.meaning}</span>`;
         feedback.style.color = "#27ae60"; // A nice green
         nextBtn.style.display = "inline-block"; 
         revealBtn.style.display = "none";
     } else {
+        currentStreak = 0;
+        streakDisplay.textContent = `🔥 Streak: ${currentStreak}`;
+        streakDisplay.className = '';
         feedback.innerHTML = "Salah, Coba dengar lagi!";
         feedback.style.color = "#e74c3c"; // A nice red
         guessInput.value = ''; // Clears the wrong answer
@@ -977,6 +1010,9 @@ guessInput.addEventListener('keypress', function(e) {
 });
 
 function revealAnswer() {
+    currentStreak = 0;
+    streakDisplay.textContent = `🔥 Streak: ${currentStreak}`;
+    streakDisplay.className = '';
     feedback.innerHTML = `Kunci jawaban :<br><span class="reveal-text">${currentWord.hanzi} (${currentWord.pinyinTones}) - ${currentWord.meaning}</span>`;
     feedback.style.color = "#e67e22"; // A nice orange color for a reveal
     
