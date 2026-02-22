@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mandarin Listening Practice</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Mandarin Listening Practice</h1>
+
+      <div class="game-area">
+        <label for="voiceSelect">Pilihan gaya suara :</label>
+        <select id="voiceSelect"></select>
+
+        <button id="playBtn">🔊 Play Audio</button>
+        <button id="playSlowBtn">🐢 Slower</button>
+
+        <input
+          type="text"
+          id="guessInput"
+          placeholder="Masukkan pinyin (tanpa nada boleh)..."
+        />
+        <button id="submitBtn">Cek Jawaban</button>
+        <button id="revealBtn">👀 Reveal</button>
+
+        <p id="feedback"></p>
+        <button id="nextBtn" style="display: none">Kata Selanjutnya ➔</button>
+      </div>
+      <h2>by : @il.ham.z</h2>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+/* style.css */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* A soft background color so the white flashcard pops out */
+    background-color: #eef2f5; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+.container {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 22px;
+    margin-top: 30px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Base Button Styling */
+button {
+    padding: 14px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+/* Gives that satisfying "pressed" feeling when clicked */
+button:active {
+    transform: scale(0.96);
+}
+
+/* The Play Button (Big & Blue) */
+#playBtn {
+    background-color: #3498db;
+    color: white;
+    font-size: 18px;
+    padding: 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+#playBtn:hover {
+    background-color: #2980b9;
+}
+
+#playSlowBtn {
+    background-color: #8e44ad;
+    color: white;
+    font-size: 14px; /* A bit smaller than the main button */
+    padding: 12px 18px;
+    border-radius: 50px;
+}
+
+#playSlowBtn:hover {
+    background-color: #9b59b6;
+}
+
+/* The Input Field */
+input[type="text"] {
+    padding: 15px;
+    font-size: 16px;
+    border: 2px solid #e0e6ed;
+    border-radius: 10px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus {
+    border-color: #3498db;
+}
+
+/* The Submit Button (Green) */
+#submitBtn {
+    background-color: #2ecc71;
+    color: white;
+}
+
+#submitBtn:hover {
+    background-color: #27ae60;
+}
+
+#revealBtn {
+    background-color: #95a5a6;
+    color: white;
+    margin-left: 5px;
+}
+
+#revealBtn:hover {
+    background-color: #7f8c8d;
+}
+
+/* The Feedback Text Area */
+#feedback {
+    font-size: 18px;
+    font-weight: 600;
+    min-height: 24px; /* Keeps the layout from jumping around when text appears */
+    margin-top: 10px;
+}
+
+/* The Next Word Button (Orange) */
+#nextBtn {
+    background-color: #f39c12;
+    color: white;
+    margin-top: 5px;
+}
+
+#nextBtn:hover {
+    background-color: #d68910;
+}
+
+.reveal-text {
+    display: block;       /* Forces it onto its own line below 'Correct!' */
+    font-size: 36px;      /* Way bigger! */
+    margin-top: 15px;     /* Adds a little breathing room */
+    color: #2c3e50;       /* A dark slate color to make it pop against the green */
+    font-weight: 800;     /* Makes the Chinese character nice and thick */
+}
+
+#voiceSelect {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #e0e6ed;
+    border-radius: 10px;
+    background-color: white;
+    outline: none;
+    cursor: pointer;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+label[for="voiceSelect"] {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 18px;
+}
